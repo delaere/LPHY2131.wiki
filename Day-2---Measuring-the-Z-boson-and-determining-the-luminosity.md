@@ -11,13 +11,37 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 # Selection strategy
 
+We have ntuples for data and Monte Carlo events (Drell-Yann events produced with MadGraph).
+Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
+
 ## Selection of the Z events
 
-(2 isolated leptons of same flavor; Pt cut. Sth else? MET veto? #jets? )
+We are looking for Z bosons decaying into either electrons or muons. How would you select such events based on the content on the ntuples produced on day1?
+
+A natural selection will consist in asking two leptons of the same flavor. A cut on the isolation and on the Pt of these leptons might also be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively.
+Would you suggest additional cuts? What about jets and missing transverse momentum?
 
 ## Determination of the purity
 
-(template fit with some background model)
+Even with a good selection, there may be remaining background events. To estimate this, we will do a fit of the data with two templates:
+- invariant mass distribution of Z events from MadGraph
+- invariant mass distribution for the background, with an ad hoc analytical distribution.
+This will gives us an estimate of the purity
+
+## Determination of the luminosity
+
+Knowing the number of selected events, the purity, the Z cross-section (from MadGraph) and the selection efficiency, it is easy to get the luminosity:
+
+N_Z = sigma * L * efficiency = N_data * Purity
+
+For this, we have of course to assume that the efficiency in data and simulations are the same.
+
+## Other studies
+
+1. From a fit of the Z mass distribution, determine the Z boson mass and its width. Does it match your expectations?
+2. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
+3. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
+4. Compare electrons and muons samples. Are the results the same?
 
 # ROOT tricks and scripts
 
@@ -59,6 +83,22 @@ Some more functions are defined in `function.C`, like the Voigt function, well s
 
 ## Provided scripts
 
-###Extracting the MC scale factor from a fit to data
+Two scripts are provided to automatize some of the analysis steps. They can be used both as tools and as examples for writing your own scripts or for interactive analysis.
 
-### Combined display
+###Extracting the MC scale factor from a fit to data: `Zyield.C`
+
+That script performs the following actions:
+- Fills histogram for MC and data for the chosen variable with chosen cuts.
+- Fits MC to data, taking into account a background contribution described by an analytical function.
+- Returns the fraction of signal in data (from the fit) and the scale factor to apply to MC to get the proper normalization.
+
+It is configured by editing the constants at the beginning of the script. You should already know about the selection cuts before using that script.
+
+### Combined display: `makePlot.C`
+
+That script performs the following actions:
+- Fills histogram for MC and data for the chosen variable with chosen cuts.
+- Does a fit of the data with a Voigt function
+- Displays Data, MC and the fit in a relatively nice way.
+
+Note that the script does not display the background contribution (if any).
