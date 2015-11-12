@@ -42,6 +42,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 2. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
 3. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
 4. Compare electrons and muons samples. Are the results the same?
+5. Look at events with one electron and one muon. Do we expect such events from a Z boson?  Ask for two additional jets. What are these events in data?
 
 # ROOT tricks and scripts
 
