@@ -48,4 +48,74 @@ When this is done, you can run ROOT to look at the result:
     root -l LPHY2131tree.root
     root [0] new TBrowser
 
+# Simulating Monte Carlo (MC) events to compare to
 
+To understand what the data contains, a standard approach consist in simulating event using Monte Carlo techniques to reflect the best of our understanding of the theory. By emulating the detector response and the analysis workflow, we obtain files that can be compared to data.
+
+In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- and pp->W->lnu), pass them through a simplified detector simulation (Delphes) and produce a ntuple with the same format as for data.
+
+## Running MadGraph
+
+Start MadGraph:
+
+    cd CMSSW_7_1_1/src/
+    cmsenv
+    cd ../..
+    cd MG5_aMC_v2_3_2_2/
+    ./bin/mg5_aMC
+
+Generate Drell-Yann events:
+
+    MG5_aMC>install pythia-pgs
+    MG5_aMC>generate p p > e+ e-
+    MG5_aMC>output ppNeutralCurrents
+    MG5_aMC>open index.html
+    MG5_aMC>launch ppNeutralCurrents
+
+On the first prompt, enable "Pythia".
+On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
+
+Then, repeat the operation to generate W bosons leptonic decays:
+
+    MG5_aMC>generate p p > e- ve~
+    MG5_aMC>add process p p > e+ ve
+    MG5_aMC>output ppChargedCurrents
+    MG5_aMC>open index.html
+    MG5_aMC>launch ppChargedCurrents
+
+Again, on the first prompt, enable "Pythia".
+On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
+
+Finally, we will unzip the results:
+
+    gunzip ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep.gz
+    gunzip ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep.gz
+
+## Running Delphes
+
+You just generated MC events, with sets of particles as they would emerge from the collisions. The next step is to emulate the detector response. We use for that Delphes, a standalone public tool that emulates a simplified version of the CMS detector.
+
+    cd ../Delphes-3.3.0
+    cp ~/LPHY2131/analysis/delphes_card_CMS_mod.tcl cards/
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_3_2_2/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
+
+## Visualizing the events
+
+We can now look as the events as we did for data:
+
+    root -l examples/EventDisplay.C'("cards/delphes_card_CMS.tcl","ppChargedCurrents.root")'
+
+What are the similarities and differences between the two types of events?
+
+## Processing the events to generate a ROOT ntuple
+
+Finally, we will produce a ntuple similar to the one we have for data, using the `CreateTreeFromDelphes` script. You can briefly look at it and then run the conversion:
+
+    cp ~/analysis/CreateTreeFromDelphes.C .
+    root -l
+    root [0] gSystem->Load("libDelphes.so")
+    root [1] .L CreateTreeFromDelphes.C++
+    root [2] CreateTreeFromDelphes("ppChargedCurrents.root","delpheAnalysisW.root")
+    root [3] CreateTreeFromDelphes("ppNeutralCurrents.root","delpheAnalysisZ.root")
+
+You can look at the resulting files... how does it compare to what we have for data?
