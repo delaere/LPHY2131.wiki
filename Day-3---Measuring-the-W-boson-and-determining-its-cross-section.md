@@ -36,11 +36,21 @@ Given all of the above, how would you define the control region?
 
 ## Determination of the cross-section
 
+Knowing the number of selected events, after background substraction, the luminosity measured in lab2, and the selection efficiency (from MC), it is easy to get the cross-section:
+
+    N_W = sigma * L * efficiency = N_data * Purity
+
+    sigma = N_data * Purity / (L * efficiency)
+
+For this, we have of course to assume that the efficiency in data and simulations are the same.
+
+How does the cross-section obtained that way compare to the value obtained from MadGraph?
+
 ## Other studies
 
-1. Charge ratio 
-2. W mass
-3. Jet multiplicity
+1. What is the charge ratio between W+ and W-? Do the results depend on the charge?
+2. How could we determine the W boson mass?
+3. Does the jet multiplicity behave as for the Z boson studied last time? Do the results depend on the jet multiplicity?
 
 # ROOT tricks and scripts
 
