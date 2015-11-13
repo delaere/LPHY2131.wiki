@@ -9,14 +9,30 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 # Selection strategy
 
-We have ntuples for data and Monte Carlo events (Drell-Yann events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
+We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
+
+While we were looking at the invariant mass for the Z, this is not possible here, as the neutrino escapes undetected. Still, by momentum conservation we can estimate the transverse component of its momentum. Using the lepton 4-vector and the missing transverse momentum, one defines the transverse mass. This variable will be used here.
 
 You will notice that it is much more difficult to get a pure sample. It is also more difficult to simulate that background, mostly driven by QCD events with leptons.
 We will therefore measure the background shape in a control region (to be defined) and then do a template fit using the background shape from data on one side and the signal shape from MC on the other side.
 
 ## Selection of the W events
 
+We are looking for W bosons decaying into either one electron or one muon, plus one neutrino. How would you select such events based on the content on the ntuples produced on day1?
+
+A natural selection will consist in asking one lepton and some missing transverse momentum. A cut on the isolation and on the Pt of the lepton might again be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively. Would you suggest additional cuts? What are the expected specificities of the kinematic of a W event? 
+
 ## Choice of the control region where to measure the background
+
+As already discussed, there is an irreducible background that comes from QCD events, with leptons produced in jets or wrongly identified (fakes).
+
+Since the background cannot easily be estimated from simulations, we propose to define a control region where it can be measured.
+That control region should be 
+- as similar as possible to the signal region
+- as much as possible free of any signal event
+Especially, as we will use the control region to derive the shape of the background for the transverse mass, the kinematics should be the same in both regions.
+
+Given all of the above, how would you define the control region?
 
 ## Determination of the cross-section
 
