@@ -1,6 +1,18 @@
 # Goals
 
+In this lab, we want to
+- see the W boson
+- estimate the background from data using a control region
+- determine the W boson cross-section from the event yield and the luminosity determined previously
+
+Half of the class will work with electrons, the other half with muons. We will then compare.
+
 # Selection strategy
+
+We have ntuples for data and Monte Carlo events (Drell-Yann events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
+
+You will notice that it is much more difficult to get a pure sample. It is also more difficult to simulate that background, mostly driven by QCD events with leptons.
+We will therefore measure the background shape in a control region (to be defined) and then do a template fit using the background shape from data on one side and the signal shape from MC on the other side.
 
 ## Selection of the W events
 
