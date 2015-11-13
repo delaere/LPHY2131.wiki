@@ -73,7 +73,15 @@ Generate Drell-Yann events:
     MG5_aMC>launch ppNeutralCurrents
 
 On the first prompt, enable "Pythia".
+
+_PYTHIA is a computer simulation program for particle collisions at very high energies._
+_Some of the features PYTHIA is capable of simulating are Hard and soft interactions, Parton distributions, Initial/final-state parton showers, Multiple interactions, Fragmentation and decay, etc._
+_PYTHIA is used here to perform the hadronization of final state quarks, and to simulate both initial state and final state radiations._
+
 On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
+
+_Various parameters can be modified in the run card. This goes from the number of events (the default 10k is perfect in our case), some cuts (for example on the minimum Pt of some particles), or the beam energy._
+_The default beam energy corresponds to 2015 run conditions (13TeV in the center of mass frame) and should be changed to 3500 GeV to match the 2010 conditions._
 
 Then, repeat the operation to generate W bosons leptonic decays:
 
@@ -85,6 +93,8 @@ Then, repeat the operation to generate W bosons leptonic decays:
 
 Again, on the first prompt, enable "Pythia".
 On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
+
+_By default, and as just described, the simulation is performed at leading order (LO). To perform the simulation at next-to-leading order (NLO) it is enough to add "[QCD]" at the end of the process string. In that case, Pythia is not used, as the hadronization is performed internally by another method adapted to NLO._
 
 Finally, we will unzip the results:
 
