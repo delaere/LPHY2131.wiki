@@ -19,6 +19,7 @@ In a fresh terminal, run the following:
     cd  CMSSW_4_2_8/src/
     cmsenv
     cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2010B/Electron/AOD/Apr21ReReco-v1/0000/000E4FCB-596E-E011-A0BB-00304867BF18.root
+    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2010B/Mu/AOD/Apr21ReReco-v1/0004/E6DE30D7-7071-E011-AC18-E0CB4E1A1177.root 
 
 1. What kind of events do you see?
 2. Do you see electrons or muons?
@@ -61,7 +62,7 @@ Start MadGraph:
     cd CMSSW_7_1_1/src/
     cmsenv
     cd ../..
-    cd MG5_aMC_v2_3_2_2/
+    cd MG5_aMC_v2_3_3/
     ./bin/mg5_aMC
 
 Generate Drell-Yann events:
@@ -96,6 +97,10 @@ On the second prompt, edit the run card (2) and change the beam energies from 6.
 
 _By default, and as just described, the simulation is performed at leading order (LO). To perform the simulation at next-to-leading order (NLO) it is enough to add "[QCD]" at the end of the process string. In that case, Pythia is not used, as the hadronization is performed internally by another method adapted to NLO._
 
+Then, we quit:
+
+    MG5_aMC>quit
+
 Finally, we will unzip the results:
 
     gunzip ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep.gz
@@ -107,7 +112,8 @@ You just generated MC events, with sets of particles as they would emerge from t
 
     cd ../Delphes-3.3.0
     cp ~/LPHY2131/analysis/delphes_card_CMS_mod.tcl cards/
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_3_2_2/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_3_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_3_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep
 
 ## Visualizing the events
 
