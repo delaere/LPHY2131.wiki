@@ -30,7 +30,7 @@ In a fresh terminal, run the following:
 The data directory contains a sample of type "PAT". It contains some
 preprocessed events, similar to the AOD just visualized, but filtered and slimmed down (only the high-level info). We will process it and create a ntuple with the information relevant for this lab.
 
-  cd LPHY2131/WeakBosonsAnalyzer
+    cd LPHY2131/WeakBosonsAnalyzer
 
 Take some time to look at the code in src/WeakBosonsAnalyzer.cc
 This analysis code accesses the information in the PAT (using the CMS library) and create a simple file that can be read by the ROOT standalone software.
@@ -67,8 +67,7 @@ Start MadGraph:
 
 Generate Drell-Yann events:
 
-    MG5_aMC>install pythia-pgs
-    MG5_aMC>generate p p > e+ e-
+    MG5_aMC>generate p p > l+ l-
     MG5_aMC>output ppNeutralCurrents
     MG5_aMC>open index.html
     MG5_aMC>launch ppNeutralCurrents
@@ -86,8 +85,8 @@ _The default beam energy corresponds to 2015 run conditions (13TeV in the center
 
 Then, repeat the operation to generate W bosons leptonic decays:
 
-    MG5_aMC>generate p p > e- ve~
-    MG5_aMC>add process p p > e+ ve
+    MG5_aMC>generate p p > l- vl~
+    MG5_aMC>add process p p > l+ vl
     MG5_aMC>output ppChargedCurrents
     MG5_aMC>open index.html
     MG5_aMC>launch ppChargedCurrents
