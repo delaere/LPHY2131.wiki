@@ -126,7 +126,7 @@ What are the similarities and differences between the two types of events?
 
 Finally, we will produce a ntuple similar to the one we have for data, using the `CreateTreeFromDelphes` script. You can briefly look at it and then run the conversion:
 
-    cp ~/analysis/CreateTreeFromDelphes.C .
+    cp ~/LPHY2131/analysis/CreateTreeFromDelphes.C .
     root -l
     root [0] gSystem->Load("libDelphes.so")
     root [1] .L CreateTreeFromDelphes.C++
