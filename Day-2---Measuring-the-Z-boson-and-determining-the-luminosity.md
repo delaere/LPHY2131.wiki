@@ -24,12 +24,10 @@ We have to set up the environment and to copy some files to the work area (more 
 
 So, we use the same procedure than on day 1 to setup the environment, move back to home, move to the analysis directory, run the prepare.sh script (that creates links to root files in the labo2 and labo3 subdirectories), move to the labo2 subdirectory and finally start ROOT.
 
-# Selection strategy
+# Selection of the Z events
 
 We have ntuples for data and Monte Carlo events (Drell-Yann events produced with MadGraph).
 Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
-
-## Selection of the Z events
 
 We are looking for Z bosons decaying into either electrons or muons. How would you select such events based on the content on the ntuples produced on day1?
 
@@ -56,7 +54,7 @@ Many more possibilities are available. Check the ROOT documentation.
 A natural selection will consist in asking two leptons of the same flavor. A cut on the isolation and on the Pt of these leptons might also be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively.
 Would you suggest additional cuts? What about jets and missing transverse momentum?
 
-## Determination of the purity
+# Determination of the purity
 
 Even with a good selection, there may be remaining background events. To estimate this, we will do a fit of the data with two templates:
 - invariant mass distribution of Z events from MadGraph
@@ -72,8 +70,7 @@ Things that should be adapted in the script are:
 * the cuts (that you just decided at the previous step)
 * the analytical form for the background contribution, and the value of the parameters.
 
-
-## Determination of the luminosity
+# Determination of the luminosity
 
 Knowing the number of selected events, the purity, the Z cross-section (from MadGraph) and the selection efficiency, it is easy to get the luminosity:
 
@@ -87,7 +84,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 Good to know: we run on a subset of the 2010 data. The total luminosity for 2010 was 41.47/pb.
 <img src=http://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2010_log.png width=600 />
 
-## Other studies
+# Other studies
 
 1. From a fit of the Z mass distribution (use the `makePlot.C` script below), determine the Z boson mass and its width. Does it match your expectations?
 2. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
