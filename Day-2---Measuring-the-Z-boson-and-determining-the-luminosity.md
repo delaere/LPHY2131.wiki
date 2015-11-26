@@ -9,6 +9,21 @@ In this lab, we want to
 
 Half of the class will work with electrons, the other half with muons. We will then compare.
 
+# Preparation for the lab
+
+We have to set up the environment and to copy some files to the work area (more precisely, we will create symbolic links to the files available).
+
+    cd CMSSW_7_1_1/src/
+    cmsenv
+    cd
+    cd LPHY2131/analysis
+    ./prepare.sh 
+    cd labo2
+    ls
+    root -l
+
+So, we use the same procedure than on day 1 to setup the environment, move back to home, move to the analysis directory, run the prepare.sh script (that creates links to root files in the labo2 and labo3 subdirectories), move to the labo2 subdirectory and finally start ROOT.
+
 # Selection strategy
 
 We have ntuples for data and Monte Carlo events (Drell-Yann events produced with MadGraph).
@@ -18,6 +33,26 @@ Using these files, one can determine the selection criterias needed to get a pur
 
 We are looking for Z bosons decaying into either electrons or muons. How would you select such events based on the content on the ntuples produced on day1?
 
+In ROOT, start a TBRowser and open the ROOT file for data (electron or muon sample) and simulations (the delphesAnalysisZ.root that you created on day 1).
+
+    root [0] new TBrowser
+
+In the browser, open the file and the ntuple in the file (double click). By clicking on variable names, you get plots of that quanity for all events in the file. In the console, it is easy to draw the variables for a subset of events:
+
+    root [1] WeakBosonsAnalysis->Draw("ElectronsPt[0]", "nElectrons==2")
+
+In that example, you draw the Pt of the first electrons (electrons are sorted by Pt) for events with two electrons. By default, the previous histogram is replaced when you issue that command. To superimpose two plots, add a third argument with the `"same"` string:
+
+    root [2] WeakBosonsAnalysis->Draw("ElectronsPt[1]", "nElectrons==2", "same")
+
+In that example, you superimpose the Pt distribution of the second electrons. Remember that the electrons are sorted in Pt.
+
+You can also do 2D plots of one variable against the other:
+
+    root [2] WeakBosonsAnalysis->Draw("ElectronsPt[1]:ElectronsPt[0]", "nElectrons==2")
+
+Many more possibilities are available. Check the ROOT documentation.
+
 A natural selection will consist in asking two leptons of the same flavor. A cut on the isolation and on the Pt of these leptons might also be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively.
 Would you suggest additional cuts? What about jets and missing transverse momentum?
 
@@ -26,7 +61,7 @@ Would you suggest additional cuts? What about jets and missing transverse moment
 Even with a good selection, there may be remaining background events. To estimate this, we will do a fit of the data with two templates:
 - invariant mass distribution of Z events from MadGraph
 - invariant mass distribution for the background, with an ad hoc analytical distribution.
-This will gives us an estimate of the purity
+This will gives us an estimate of the purity.
 
 ## Determination of the luminosity
 
