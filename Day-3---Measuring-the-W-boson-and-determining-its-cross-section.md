@@ -53,6 +53,8 @@ Especially, as we will use the control region to derive the shape of the backgro
 
 Given all of the above, how would you define the control region?
 
+## Determination of the cross-section
+
 The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
 
     root -l Wyield.C
@@ -66,8 +68,6 @@ That script performs the following actions:
 - Fills an histogram with an estimate of the background, obtained from data in a control region.
 - Fits MC to data.
 - Returns the fraction of signal in data (from the fit) and the scale factor to apply to MC to get the proper normalization.
-
-## Determination of the cross-section
 
 Knowing the number of selected events, after background substraction, the luminosity measured in lab2, and the selection efficiency (from MC), it is easy to get the cross-section:
 
