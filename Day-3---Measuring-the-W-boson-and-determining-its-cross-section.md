@@ -20,7 +20,7 @@ We have to set up the environment.
 
 The content of the directory was already prepared by running the prepare.sh script on day 2.
 
-# Selection strategy
+# Selection of the W events
 
 We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
 
@@ -35,13 +35,11 @@ While we were looking at the invariant mass for the Z, this is not possible here
 You will notice that it is much more difficult to get a pure sample. It is also more difficult to simulate that background, mostly driven by QCD events with leptons.
 We will therefore measure the background shape in a control region (to be defined) and then do a template fit using the background shape from data on one side and the signal shape from MC on the other side.
 
-## Selection of the W events
-
 We are looking for W bosons decaying into either one electron or one muon, plus one neutrino. How would you select such events based on the content on the ntuples produced on day1?
 
 A natural selection will consist in asking one lepton and some missing transverse momentum. A cut on the isolation and on the Pt of the lepton might again be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively. Would you suggest additional cuts? What are the expected specificities of the kinematic of a W event? 
 
-## Choice of the control region where to measure the background
+# Choice of the control region where to measure the background
 
 As already discussed, there is an irreducible background that comes from QCD events, with leptons produced in jets or wrongly identified (fakes).
 
@@ -53,7 +51,7 @@ Especially, as we will use the control region to derive the shape of the backgro
 
 Given all of the above, how would you define the control region?
 
-## Determination of the cross-section
+# Determination of the cross-section
 
 The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
 
@@ -84,7 +82,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 How does the cross-section obtained that way compare to the value obtained from MadGraph?
 That one can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppChargedCurrents/crossx.html
 
-## Other studies
+# Other studies
 
 1. What is the charge ratio between W+ and W-? Do the results depend on the charge?
 2. How could we determine the W boson mass?
