@@ -7,11 +7,30 @@ In this lab, we want to
 
 Half of the class will work with electrons, the other half with muons. We will then compare.
 
+# Preparation for the lab
+
+We have to set up the environment.
+
+    cd CMSSW_7_1_1/src/
+    cmsenv
+    cd
+    cd LPHY2131/analysis/labo3
+    ls
+    root -l
+
+The content of the directory was already prepared by running the prepare.sh script on day 2.
+
 # Selection strategy
 
 We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
 
+In ROOT, start a TBRowser and open the ROOT file for data (electron or muon sample) and simulations (the delphesAnalysisW.root that you created on day 1).
+
+    root [0] new TBrowser
+
 While we were looking at the invariant mass for the Z, this is not possible here, as the neutrino escapes undetected. Still, by momentum conservation we can estimate the transverse component of its momentum. Using the lepton 4-vector and the missing transverse momentum, one defines the transverse mass. This variable will be used here.
+
+    root [1] WeakBosonsAnalysis->Draw("transvMass", "nElectrons>=1")
 
 You will notice that it is much more difficult to get a pure sample. It is also more difficult to simulate that background, mostly driven by QCD events with leptons.
 We will therefore measure the background shape in a control region (to be defined) and then do a template fit using the background shape from data on one side and the signal shape from MC on the other side.
@@ -34,6 +53,14 @@ Especially, as we will use the control region to derive the shape of the backgro
 
 Given all of the above, how would you define the control region?
 
+The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
+
+    root -l Wyield.C
+
+Things that should be adapted in the script are:
+* the binning (min/max/number of bins)
+* the cuts for the signal and control regions (that you just decided)
+
 ## Determination of the cross-section
 
 Knowing the number of selected events, after background substraction, the luminosity measured in lab2, and the selection efficiency (from MC), it is easy to get the cross-section:
@@ -43,8 +70,13 @@ Knowing the number of selected events, after background substraction, the lumino
     sigma = N_data * Purity / (L * efficiency)
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
+* N_data, Purity, and efficiency are given by the`Wyield.C` script.
+* the luminosity is the one obtained on day 2.
+
+* the cross-section is given by MadGraph and can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppNeutralCurrents/crossx.html
 
 How does the cross-section obtained that way compare to the value obtained from MadGraph?
+That one can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppChargedCurrents/crossx.html
 
 ## Other studies
 
