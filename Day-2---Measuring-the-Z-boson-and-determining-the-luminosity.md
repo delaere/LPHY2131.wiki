@@ -63,6 +63,16 @@ Even with a good selection, there may be remaining background events. To estimat
 - invariant mass distribution for the background, with an ad hoc analytical distribution.
 This will gives us an estimate of the purity.
 
+The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
+
+    root -l Zyield.C
+
+Things that should be adapted in the script are:
+* the binning (min/max/number of bins)
+* the cuts (that you just decided at the previous step)
+* the analytical form for the background contribution, and the value of the parameters.
+
+
 ## Determination of the luminosity
 
 Knowing the number of selected events, the purity, the Z cross-section (from MadGraph) and the selection efficiency, it is easy to get the luminosity:
@@ -70,10 +80,16 @@ Knowing the number of selected events, the purity, the Z cross-section (from Mad
 N_Z = sigma * L * efficiency = N_data * Purity
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
+* the cross-section is given by MadGraph and can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppNeutralCurrents/crossx.html
+* the efficiency is given by the number of MC events passing your cuts divided by the number of generated events (10000)
+* N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.C` script.
+
+Good to know: we run on a subset of the 2010 data. The total luminosity for 2010 was 41.47/pb.
+<img src=http://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2010_log.png width=600 />
 
 ## Other studies
 
-1. From a fit of the Z mass distribution, determine the Z boson mass and its width. Does it match your expectations?
+1. From a fit of the Z mass distribution (use the `makePlot.C` script below), determine the Z boson mass and its width. Does it match your expectations?
 2. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
 3. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
 4. Compare electrons and muons samples. Are the results the same?
