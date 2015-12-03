@@ -77,8 +77,6 @@ For this, we have of course to assume that the efficiency in data and simulation
 * N_data, Purity, and efficiency are given by the`Wyield.C` script.
 * the luminosity is the one obtained on day 2.
 
-* the cross-section is given by MadGraph and can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppNeutralCurrents/crossx.html
-
 How does the cross-section obtained that way compare to the value obtained from MadGraph?
 That one can be found on that local link: file:///home/cms-opendata/MG5_aMC_v2_3_3/ppChargedCurrents/crossx.html
 
