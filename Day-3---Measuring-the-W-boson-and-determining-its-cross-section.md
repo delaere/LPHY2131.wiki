@@ -22,7 +22,7 @@ The content of the directory was already prepared by running the prepare.sh scri
 
 # Selection of the W events
 
-We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). Using these files, one can determine the selection criterias needed to get a pure sample, keeping the efficiency high.
+We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). We will use a full-simulation sample from CMS instead of the Delphes sample from day 1 to make sure that the efficiency is under control. We can then compare with the Delphes sample. Using these files, one can determine the selection criteria needed to get a pure sample, keeping the efficiency high.
 
 In ROOT, start a TBRowser and open the ROOT file for data (electron or muon sample) and simulations (the delphesAnalysisW.root that you created on day 1).
 
@@ -76,6 +76,7 @@ Knowing the number of selected events, after background substraction, the lumino
 For this, we have of course to assume that the efficiency in data and simulations are the same.
 * N_data, Purity, and efficiency are given by the`Wyield.C` script.
 * the luminosity is the one obtained on day 2.
+* the MC sample used contains 78'347'691 events, for a cross-section of 2.584E4 pb
 
 How does the cross-section obtained that way compare to the value obtained from MadGraph?
 That one can be found on that local link: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html)
