@@ -1,4 +1,4 @@
-# Looking at the 2010 CMS data
+# Looking at the 2011 CMS data
 Data comes in different formats, from bulky raw data to compact processed and skimmed data. 
 In CMS, it goes like this (for that period):
 
@@ -12,18 +12,18 @@ In CMS, it goes like this (for that period):
 
 In this lab, we will inspect AOD files with the event display tool of CMS, then produce a small ntuple. In the second lab, we will analyze larger ntuples produced by our IT team in advance of the lab.
 
-## Event vizualization
+## Event visualization
 
 In a fresh terminal, run the following:
 
-    cd  CMSSW_4_2_8/src/
+    cd CMSSW_5_3_32/src/
     cmsenv
-    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2010B/Electron/AOD/Apr21ReReco-v1/0000/000E4FCB-596E-E011-A0BB-00304867BF18.root
-    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2010B/Mu/AOD/Apr21ReReco-v1/0004/E6DE30D7-7071-E011-AC18-E0CB4E1A1177.root 
+    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011A/DoubleElectron/AOD/12Oct2013-v1/20000/0014CE62-9C3E-E311-8FCC-00261894389F.root
+    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011/DoubleMu/AOD/12Oct2013-v1/20000/045CCED6-033F-E311-9E93-003048678F74.root
 
 1. What kind of events do you see?
 2. Do you see electrons or muons?
-3. Try to filter the events. You can for example enforce the muon trigger (HLT_Mu9). Wait about 5 minutes for the filtering to take place, then close the popup. You should get 38 events selected out of 9910.
+3. You may try to filter the collection, for example asking for one or more muons... note that it takes time. 
 
 ## Processing data to create a ntuple
 
@@ -32,22 +32,23 @@ preprocessed events, similar to the AOD just visualized, but filtered and slimme
 
     cd LPHY2131/WeakBosonsAnalyzer
 
-Take some time to look at the code in src/WeakBosonsAnalyzer.cc
+Take some time to look at the code in src/WeakBosonsAnalyzer.cc. Most of the job is done in the method 
+[WeakBosonsAnalyzer::analyze](https://github.com/delaere/LPHY2131/blob/master/CMSSW/WeakBosonsAnalyzer/src/WeakBosonsAnalyzer.cc#L93-L254).
 This analysis code accesses the information in the PAT (using the CMS library) and create a simple file that can be read by the ROOT standalone software.
 
 To run the code on few events:
 
     cd test
-    vi weakBosonsAnalyzer_cfg.py
-
-Change the input to point to the file you want to read. The files in data contain 10k events each. You can run on the whole file by setting the number of events to "-1". Then run the code:
-
     cmsRun weakBosonsAnalyzer_cfg.py
+
+By defaults, this runs one one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
 
 When this is done, you can run ROOT to look at the result:
 
     root -l LPHY2131tree.root
     root [0] new TBrowser
+
+Take some time to get familiar with the various quantities in the ntuple.
 
 # Simulating Monte Carlo (MC) events to compare to
 
@@ -62,7 +63,7 @@ Start MadGraph:
     cd CMSSW_7_1_1/src/
     cmsenv
     cd ../..
-    cd MG5_aMC_v2_3_3/
+    cd MG5_aMC_v2_4_3/
     ./bin/mg5_aMC
 
 Generate Drell-Yann events:
@@ -78,10 +79,7 @@ _PYTHIA is a computer simulation program for particle collisions at very high en
 _Some of the features PYTHIA is capable of simulating are Hard and soft interactions, Parton distributions, Initial/final-state parton showers, Multiple interactions, Fragmentation and decay, etc._
 _PYTHIA is used here to perform the hadronization of final state quarks, and to simulate both initial state and final state radiations._
 
-On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
-
 _Various parameters can be modified in the run card. This goes from the number of events (the default 10k is perfect in our case), some cuts (for example on the minimum Pt of some particles), or the beam energy._
-_The default beam energy corresponds to 2015 run conditions (13TeV in the center of mass frame) and should be changed to 3500 GeV to match the 2010 conditions._
 
 Then, repeat the operation to generate W bosons leptonic decays:
 
@@ -92,7 +90,6 @@ Then, repeat the operation to generate W bosons leptonic decays:
     MG5_aMC>launch ppChargedCurrents
 
 Again, on the first prompt, enable "Pythia".
-On the second prompt, edit the run card (2) and change the beam energies from 6.5 TeV to 3.5 TeV.
 
 _By default, and as just described, the simulation is performed at leading order (LO). To perform the simulation at next-to-leading order (NLO) it is enough to add "[QCD]" at the end of the process string. In that case, Pythia is not used, as the hadronization is performed internally by another method adapted to NLO._
 
@@ -109,10 +106,10 @@ Finally, we will unzip the results:
 
 You just generated MC events, with sets of particles as they would emerge from the collisions. The next step is to emulate the detector response. We use for that Delphes, a standalone public tool that emulates a simplified version of the CMS detector.
 
-    cd ../Delphes-3.3.0
+    cd ../Delphes-3.3.2
     cp ~/LPHY2131/analysis/delphes_card_CMS_mod.tcl cards/
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_3_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_3_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_4_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_4_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep
 
 ## Visualizing the events
 
