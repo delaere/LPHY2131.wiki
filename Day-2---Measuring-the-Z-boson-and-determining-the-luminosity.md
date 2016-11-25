@@ -35,7 +35,7 @@ In ROOT, start a TBRowser and open the ROOT file for data (electron or muon samp
 
     root [0] new TBrowser
 
-In the browser, open the file and the ntuple in the file (double click). By clicking on variable names, you get plots of that quanity for all events in the file. In the console, it is easy to draw the variables for a subset of events:
+In the browser, open the file and the ntuple in the file (double click). By clicking on variable names, you get plots of that quantity for all events in the file. In the console, it is easy to draw the variables for a subset of events:
 
     root [1] WeakBosonsAnalysis->Draw("ElectronsPt[0]", "nElectrons==2")
 
@@ -53,6 +53,8 @@ Many more possibilities are available. Check the ROOT documentation.
 
 A natural selection will consist in asking two leptons of the same flavor. A cut on the isolation and on the Pt of these leptons might also be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively.
 Would you suggest additional cuts? What about jets and missing transverse momentum?
+
+When preparing the cuts, keep in mind that the Monte Carlo simulation is imperfect. Don't blindly cut on quantities there without making sure that this makes also sense on data.
 
 # Determination of the purity
 
@@ -77,12 +79,12 @@ Knowing the number of selected events, the purity, the Z cross-section (from Mad
 N_Z = sigma * L * efficiency = N_data * Purity
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
-* the cross-section is given by MadGraph and can be found in the MadGraph folder where you produced the MC sample: MG5_aMC_v2_3_3/ppNeutralCurrents/crossx.html
+* the cross-section is given by MadGraph and can be found in the MadGraph folder where you produced the MC sample: [MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html)
 * the efficiency is given by the number of MC events passing your cuts divided by the number of generated events (10000)
 * N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.C` script.
 
-Good to know: we run on a subset of the 2010 data. The total luminosity for 2010 was 41.47/pb.
-<img src=http://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2010_log.png width=600 />
+Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011, represents 2.676/fb).
+<img src=http://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
 
 # Other studies
 
