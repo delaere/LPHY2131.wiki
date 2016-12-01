@@ -19,7 +19,7 @@ In a fresh terminal, run the following:
     cd CMSSW_5_3_32/src/
     cmsenv
     cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011A/DoubleElectron/AOD/12Oct2013-v1/20000/0014CE62-9C3E-E311-8FCC-00261894389F.root
-    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011/DoubleMu/AOD/12Oct2013-v1/20000/045CCED6-033F-E311-9E93-003048678F74.root
+    cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011A/DoubleMu/AOD/12Oct2013-v1/20000/045CCED6-033F-E311-9E93-003048678F74.root
 
 1. What kind of events do you see?
 2. Do you see electrons or muons?
@@ -30,15 +30,13 @@ In a fresh terminal, run the following:
 The data directory contains a sample of type "PAT". It contains some
 preprocessed events, similar to the AOD just visualized, but filtered and slimmed down (only the high-level info). We will process it and create a ntuple with the information relevant for this lab.
 
-    cd LPHY2131/WeakBosonsAnalyzer
-
-Take some time to look at the code in src/WeakBosonsAnalyzer.cc. Most of the job is done in the method 
+Take some time to look at the code in [Labo/WeakBosonsAnalyzer/src/WeakBosonsAnalyzer.cc](https://github.com/delaere/LPHY2131/blob/master/CMSSW/WeakBosonsAnalyzer/src/WeakBosonsAnalyzer.cc). Most of the job is done in the method 
 [WeakBosonsAnalyzer::analyze](https://github.com/delaere/LPHY2131/blob/master/CMSSW/WeakBosonsAnalyzer/src/WeakBosonsAnalyzer.cc#L93-L254).
 This analysis code accesses the information in the PAT (using the CMS library) and create a simple file that can be read by the ROOT standalone software.
 
 To run the code on few events:
 
-    cd test
+    cd Labo/WeakBosonsAnalyzer/test
     cmsRun weakBosonsAnalyzer_cfg.py
 
 By defaults, this runs one one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
