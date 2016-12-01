@@ -49,7 +49,7 @@ You can also do 2D plots of one variable against the other:
 
     root [2] WeakBosonsAnalysis->Draw("ElectronsPt[1]:ElectronsPt[0]", "nElectrons==2")
 
-Many more possibilities are available. Check the ROOT documentation.
+Many more possibilities are available. Check the [ROOT documentation](https://github.com/delaere/LPHY2131/wiki/ROOT-Primer).
 
 A natural selection will consist in asking two leptons of the same flavor. A cut on the isolation and on the Pt of these leptons might also be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively.
 Would you suggest additional cuts? What about jets and missing transverse momentum?
@@ -63,14 +63,15 @@ Even with a good selection, there may be remaining background events. To estimat
 - invariant mass distribution for the background, with an ad hoc analytical distribution.
 This will gives us an estimate of the purity.
 
-The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
+The fit is easily done with ROOT, but requires some familiarity with the tool. A [script](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C) is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
 
     root -l Zyield.C
 
 Things that should be adapted in the script are:
-* the binning (min/max/number of bins)
-* the cuts (that you just decided at the previous step)
-* the analytical form for the background contribution, and the value of the parameters.
+* the proper [input data file](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L21-L22) should be uncommented
+* the [binning](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L12-L14) (min/max/number of bins)
+* the [cuts](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L16) (that you just decided at the previous step)
+* the [analytical form for the background contribution](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L27), and the value of the parameters.
 
 # Determination of the luminosity
 
