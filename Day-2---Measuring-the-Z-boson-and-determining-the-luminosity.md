@@ -13,6 +13,9 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 We have to set up the environment and to copy some files to the work area (more precisely, we will create symbolic links to the files available).
 
+    cd LPHY2131
+    git pull
+    cd
     cd CMSSW_7_1_1/src/
     cmsenv
     cd
