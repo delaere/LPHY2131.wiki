@@ -12,4 +12,4 @@ In Delphes,
 
 ## ROOT
 
-In root, you can open the File menu for a canvas, and select "save as...". For office documents, png is a good compromise.
+In root, you can open the File menu for a canvas, and select "save as...". For office documents, png is a good compromise, but you can also save in ps, pdf, etc. Note that you must explicitly write the file extension when choosing a file name.
