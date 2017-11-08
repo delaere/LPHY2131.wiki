@@ -2,7 +2,9 @@ The various tools that we use have built-in features allowing to save plots or i
 
 ## CMS event display
 
-In Fireworks, 
+In Fireworks, the best option is to go to `File > Export Images of all views`.
+To get the best result on a printed document, you can switch to a white background in `Edit > Change Background Color`.
+We recommend to save pictures in a new folder on the desktop.
 
 ## Delphes event display
 
