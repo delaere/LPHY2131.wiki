@@ -56,7 +56,7 @@ In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- a
 
 ## Running MadGraph
 
-Start MadGraph:
+Start MadGraph in a new terminal:
 
     cd CMSSW_7_1_1/src/
     cmsenv
