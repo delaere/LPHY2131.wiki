@@ -114,7 +114,7 @@ You just generated MC events, with sets of particles as they would emerge from t
 We can now look as the events as we did for data:
 
     root -l examples/EventDisplay.C'("cards/delphes_card_CMS.tcl","ppChargedCurrents.root")'
-    [0] .q
+    root [0] .q
 
 What are the similarities and differences between the two types of events?
 
