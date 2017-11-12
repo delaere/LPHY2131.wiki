@@ -39,7 +39,7 @@ To run the code on few events:
     cd Labo/WeakBosonsAnalyzer/test
     cmsRun weakBosonsAnalyzer_cfg.py
 
-By defaults, this runs one one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
+By defaults, this runs on one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
 
 When this is done, you can run ROOT to look at the result:
 
