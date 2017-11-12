@@ -67,7 +67,7 @@ That script performs the following actions:
 - Fits MC to data.
 - Returns the fraction of signal in data (from the fit) and the scale factor to apply to MC to get the proper normalization.
 
-Knowing the number of selected events, after background substraction, the luminosity measured in lab2, and the selection efficiency (from MC), it is easy to get the cross-section:
+Knowing the number of selected events, after background subtraction, the luminosity measured in lab 2 (or the luminosity announced by CMS), and the selection efficiency (from MC), it is easy to get the cross-section:
 
     N_W = sigma * L * efficiency = N_data * Purity
 
@@ -75,10 +75,10 @@ Knowing the number of selected events, after background substraction, the lumino
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
 * N_data, Purity, and efficiency are given by the`Wyield.C` script.
-* the luminosity is the one obtained on day 2.
+* the luminosity is the one obtained on day 2 (or the luminosity announced by CMS).
 * the MC sample used contains 78'347'691 events, for a cross-section of 2.584E4 pb
 
-How does the cross-section obtained that way compare to the value obtained from MadGraph?
+How does the cross-section obtained that way compare to the value announced by the MC?
 That one can be found on that local link: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html)
 
 # Other studies
