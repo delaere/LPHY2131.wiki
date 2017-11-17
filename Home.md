@@ -14,6 +14,7 @@ To install, follow the instructions below:
 2. In a terminal (black icon at the bottom of the screen), run the following two commands. Note that the second command starts with a dot followed by a space.
   - git clone https://github.com/delaere/LPHY2131.git
   - . LPHY2131/install.sh
+Towards the end of the installation process, you will be asked for a password. Type "password" to continue.
 
 This prepares the environment for the lab: 
 - downloads samples files and example scripts
