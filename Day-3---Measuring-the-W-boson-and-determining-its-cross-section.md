@@ -86,3 +86,4 @@ That one can be found on that local link: [file:///home/cms-opendata/MG5_aMC_v2_
 1. What is the charge ratio between W+ and W-? Do the results depend on the charge?
 2. How could we determine the W boson mass?
 3. Does the jet multiplicity behave as for the Z boson studied last time? Do the results depend on the jet multiplicity?
+4. Look at events with one electron and one muon. Do we expect such events? Ask for two additional jets. What are these events in data?
