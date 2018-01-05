@@ -81,7 +81,7 @@ N_Z = sigma * L * efficiency = N_data * Purity
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
 * if you use the sample produced on day 1, the cross-section is given by MadGraph and can be found in the MadGraph folder where you produced the MC sample: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html). Remember that we produced 10000 events.
-* in case you use the official CMS sample, you must know that it has a cross-section of 2475/pb, and contains originally 40'000'000 events.
+* in case you use the official CMS sample, you must know that it has a cross-section of 2475pb, and contains originally 40'000'000 events.
 * the efficiency is given by the number of MC events passing your cuts divided by the number of generated events.
 * N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.C` script.
 
