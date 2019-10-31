@@ -7,7 +7,7 @@ The results that are obtained in this lab can be compared to the published cross
 
 To install, follow the instructions below:
 
-1. Download the virtual machine Image for 2011 CMS open data from http://opendata.cern.ch/VM/CMS#how
+1. Download the virtual machine Image v1.3.0 for 2011 CMS open data from http://opendata.cern.ch/VM/CMS#how
 2. After booting, change the keyboard layout (if needed)
   - In the menu on the top left, select Settings/keyboard
   - In the Layout tab, select what you need (in UCLouvain we have Belgian keyboards)
