@@ -41,10 +41,10 @@ To run the code on few events:
 
 By defaults, this runs on one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
 
-When this is done, you can run ROOT to look at the result:
+When this is done, you can run Jupyter to look at the result using the ROOT package. In a new browser:
 
-    root -l LPHY2131tree.root
-    root [0] new TBrowser
+    cd LPHY2131/analysis
+    jupyter-lab Visualization.ipynb
 
 Take some time to get familiar with the various quantities in the ntuple.
 
