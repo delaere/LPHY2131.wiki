@@ -56,69 +56,12 @@ For this, we have of course to assume that the efficiency in data and simulation
 Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011, represents 2.676/fb).
 <img src=https://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
 
+# Study of the Z lineshape
+
+From a fit of the Z mass distribution (use the `Zlineshape.ipynb` notebook), determine the Z boson mass and its width. Does it match your expectations?
+
 # Other studies
 
-1. From a fit of the Z mass distribution (use the `makePlot.C` script below), determine the Z boson mass and its width. Does it match your expectations?
-2. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
-3. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
-4. Compare electrons and muons samples. Are the results the same?
-
-# ROOT tricks and scripts
-
-ROOT is a powerful but complex tool to do data analysis. Basics operations are simple and will be exemplified below, but much more advanced things can be done.
-Sample scripts are also provided for some of the more advanced actions, but will have to be sometimes adapted to the precise use in this lab. 
-Complementary documentation can be found in a dedicated page and on the ROOT webpage.
-
-## Plotting and filtering
-
-Simple plotting can be performed by using the Draw method of the ROOT TTree object. It takes three arguments:
-- the variable (or combination of) to draw
-- the cuts used to filter the events
-- the drawing options (graphical)
-
-In the expression for the variable, one can also redirect the result in an existing histogram by using the `variable>>histoName` synthax. This is an easy way to (1) define the binning (range + number of bins) (2) have access to the resulting histogram later on in the console or in a script.
-
-We propose that you run root in the analysis directory. Sample scripts are located in the examples directory.
-
-Typical session:
-
-    gROOT->LoadMacro("functions.C");
-    gStyle->SetOptFit(111111);
-    TFile* data_file = TFile::Open("LPHY2131tree.root");
-    data_file->cd("LPHY2131analysis");
-    WeakBosonsAnalysis->Draw("nJets","nElectrons==2 && ElectronsPt[0]>20")
-
-## Fitting
-
-We are also interested to do a fit of the Z peak with the proper analytical function. This can be done interactively using the fit tool (right click on the histogram you want to fit) but is limited to basic functions. 
-
-Some more functions are defined in `function.C`, like the Voigt function, well suited in our case. To use it:
-
-    TF1 *func = new TF1("myVoigt", myVoigt ,low, high,4);
-    func->SetParameter(0,10.0);   func->SetParName(0,"const");
-    func->SetParameter(1,90.0);   func->SetParName(1,"mean");
-    func->SetParameter(2,3.0);    func->SetParName(2,"sigma");
-    func->SetParameter(3,3.0);    func->SetParName(3,"gamma");
-    htemp->Fit("myVoigt","LLR","SAME");
-
-## Provided scripts
-
-Two scripts are provided to automatize some of the analysis steps. They can be used both as tools and as examples for writing your own scripts or for interactive analysis.
-
-### Extracting the MC scale factor from a fit to data: `Zyield.C`
-
-That script performs the following actions:
-- Fills histogram for MC and data for the chosen variable with chosen cuts.
-- Fits MC to data, taking into account a background contribution described by an analytical function.
-- Returns the fraction of signal in data (from the fit) and the scale factor to apply to MC to get the proper normalization.
-
-It is configured by editing the constants at the beginning of the script. You should already know about the selection cuts before using that script.
-
-### Combined display: `makePlot.C`
-
-That script performs the following actions:
-- Fills histogram for MC and data for the chosen variable with chosen cuts.
-- Does a fit of the data with a Voigt function
-- Displays Data, MC and the fit in a relatively nice way.
-
-Note that the script does not display the background contribution (if any).
+1. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
+2. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
+3. Compare electrons and muons samples. Are the results the same?
