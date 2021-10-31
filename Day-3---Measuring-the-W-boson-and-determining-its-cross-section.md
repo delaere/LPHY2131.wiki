@@ -43,10 +43,7 @@ Given all of the above, how would you define the control region?
 
 # Determination of the cross-section
 
-The fit is easily done with ROOT, but requires some familiarity with the tool. A script is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
-
-    root -l Wyield.C
-
+The Jupyter notebook will guide you through the fit of the signal and background contributions.
 Things that should be adapted in the script are:
 * the binning (min/max/number of bins)
 * the cuts for the signal and control regions (that you just decided)
@@ -55,7 +52,6 @@ That script performs the following actions:
 - Fills histogram for MC and data for the chosen variable with chosen cuts.
 - Fills an histogram with an estimate of the background, obtained from data in a control region.
 - Fits MC to data.
-- Returns the fraction of signal in data (from the fit) and the scale factor to apply to MC to get the proper normalization.
 
 Knowing the number of selected events, after background subtraction, the luminosity measured in lab 2 (or the luminosity announced by CMS), and the selection efficiency (from MC), it is easy to get the cross-section:
 
@@ -64,9 +60,9 @@ Knowing the number of selected events, after background subtraction, the luminos
     sigma = N_data * Purity / (L * efficiency)
 
 For this, we have of course to assume that the efficiency in data and simulations are the same.
-* N_data, Purity, and efficiency are given by the`Wyield.C` script.
-* the luminosity is the one obtained on day 2 (or the luminosity announced by CMS).
-* the MC sample used contains 78'347'691 events, for a cross-section of 2.584E4 pb
+* N_data, Purity, and efficiency are given by the jupyter notebook,
+* the luminosity is the one obtained on day 2 (or the luminosity announced by CMS),
+* the MC sample used contains 78'347'691 events, for a cross-section of 2.584E4 pb.
 
 How does the cross-section obtained that way compare to the value announced by the MC?
 That one can be found on that local link: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppChargedCurrents/crossx.html)
