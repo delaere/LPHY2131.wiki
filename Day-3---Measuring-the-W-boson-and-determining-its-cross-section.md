@@ -9,16 +9,10 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 # Preparation for the lab
 
-We have to set up the environment.
+We have to set up the jupyter environment.
 
-    cd CMSSW_7_1_1/src/
-    cmsenv
-    cd
-    cd LPHY2131/analysis/labo3
-    ls
-    root -l
-
-The content of the directory was already prepared by running the prepare.sh script on day 2.
+    cd LPHY2131/analysis
+    jupyter-lab
 
 # Selection of the W events
 
