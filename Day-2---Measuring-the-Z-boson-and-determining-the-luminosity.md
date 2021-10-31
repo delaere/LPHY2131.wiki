@@ -38,15 +38,8 @@ Even with a good selection, there may be remaining background events. To estimat
 - invariant mass distribution for the background, with an ad hoc analytical distribution.
 This will gives us an estimate of the purity.
 
-The fit is easily done with ROOT, but requires some familiarity with the tool. A [script](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C) is provided to do the fit. It returns the main results in the console. After editing the script, simply run it by executing:
-
-    root -l Zyield.C
-
-Things that should be adapted in the script are:
-* the proper [input data file](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L21-L22) should be uncommented
-* the [binning](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L12-L14) (min/max/number of bins)
-* the [cuts](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L16) (that you just decided at the previous step)
-* the [analytical form for the background contribution](https://github.com/delaere/LPHY2131/blob/master/analysis/labo2/Zyield.C#L27), and the value of the parameters.
+The fit is easily done with MINUIT. The `Zyield.ipynb` notebook will guide you in the fitting procedure.
+Things that should be adapted in the script are: the input files, the binning, the cuts, and the analytical form of the background contribution.
 
 # Determination of the luminosity
 
