@@ -51,7 +51,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 * if you use the sample produced on day 1, the cross-section is given by MadGraph and can be found in the MadGraph folder where you produced the MC sample: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html). Remember that we produced 10000 events.
 * in case you use the official CMS sample, you must know that it has a cross-section of 2475pb, and contains originally 40'000'000 events.
 * the efficiency is given by the number of MC events passing your cuts divided by the number of generated events.
-* N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.C` script.
+* N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.ipynb` script.
 
 Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011, represents 2.676/fb).
 <img src=https://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
