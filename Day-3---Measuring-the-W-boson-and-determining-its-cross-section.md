@@ -11,7 +11,7 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 We have to set up the jupyter environment.
 
-    cd LPHY2131/analysis
+    cd LPHYS2131/analysis
     jupyter-lab
 
 # Selection of the W events
