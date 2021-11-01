@@ -43,7 +43,7 @@ By defaults, this runs on one file containing 21000 CMS event passing the double
 
 When this is done, you can run Jupyter to look at the result using the ROOT package. In a new browser:
 
-    cd LPHY2131/analysis
+    cd LPHYS2131/analysis
     jupyter-lab Visualization.ipynb
 
 Take some time to get familiar with the various quantities in the ntuple.
@@ -105,7 +105,7 @@ Finally, we will unzip the results:
 You just generated MC events, with sets of particles as they would emerge from the collisions. The next step is to emulate the detector response. We use for that Delphes, a standalone public tool that emulates a simplified version of the CMS detector.
 
     cd ../Delphes-3.3.2
-    cp ~/LPHY2131/analysis/delphes_card_CMS_mod.tcl cards/
+    cp ~/LPHYS2131/analysis/delphes_card_CMS_mod.tcl cards/
     ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_4_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
     ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_4_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep
 
@@ -122,7 +122,7 @@ What are the similarities and differences between the two types of events?
 
 Finally, we will produce a ntuple similar to the one we have for data, using the `CreateTreeFromDelphes` script. You can briefly look at it and then run the conversion:
 
-    cp ~/LPHY2131/analysis/CreateTreeFromDelphes.C .
+    cp ~/LPHYS2131/analysis/CreateTreeFromDelphes.C .
     root -l
     root [0] gSystem->Load("libDelphes.so")
     root [1] .L CreateTreeFromDelphes.C++
