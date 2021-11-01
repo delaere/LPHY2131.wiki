@@ -13,7 +13,7 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 We have to copy some files to the work area (more precisely, we will create symbolic links to the files available). When this is done, we can start Jupyter, that will be used for the rest of this lab.
 
-    cd LPHY2131/analysis
+    cd LPHYS2131/analysis
     ./prepare.sh 
     jupyter-lab
 
