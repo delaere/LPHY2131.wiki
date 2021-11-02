@@ -13,21 +13,19 @@ It is advised to increase the RAM to 4GB.
 2. After booting, change the keyboard layout (if needed)
    - In the menu on the top left, select Settings/keyboard
    - In the Layout tab, select what you need (in UCLouvain we have Belgian keyboards)
-3. (optional) In a standard terminal (black icon at the bottom of the screen), run the following command to install LibreOffice:
-   - `echo -e 'password\n' | sudo -S -s yum install libreoffice-writer libreoffice-calc -y`
-4. In a CMS terminal (black icon on the desktop), run the following two commands. Note that the second command starts with a dot followed by a space.
+3. In a standard terminal (black icon on the bottom), run the following two commands.
    - `git clone https://github.com/delaere/LPHY2131.git LPHYS2131`
-   - `. LPHYS2131/install.sh`
+   - `LPHYS2131/install.sh`
 Beware that this will download some 15GB of data and should not be interrupted.
 
 This prepares the environment for the lab: 
-- downloads samples files and example scripts
 - installs CMSSW 5.3.32 (used for 2011 data processing)
 - installs CMSSW 7.1.1 (used to setup the analysis environment)
 - installs MadGraph 5
 - installs Delphes 3.3.2
 - installs Jupyter and the required python modules
 - installs libreOffice Calc & Writer
+- downloads samples files
 
 ## Credits:
 
