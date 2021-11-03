@@ -53,7 +53,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 * the efficiency is given by the number of MC events passing your cuts divided by the number of generated events.
 * N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.ipynb` script.
 
-Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011, represents 2.676/fb).
+Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011) represents 2.676/fb).
 <img src=https://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
 
 # Study of the Z lineshape
