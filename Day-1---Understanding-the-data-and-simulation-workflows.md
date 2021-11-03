@@ -14,7 +14,7 @@ In this lab, we will inspect AOD files with the event display tool of CMS, then 
 
 ## Event visualization
 
-In a fresh terminal, run the following:
+In a fresh CMS Shell (icon on the desktop), run the following commands. Make here a choice between electrons (first file) and muons (second file).
 
     cd CMSSW_5_3_32/src/
     cmsenv
