@@ -40,8 +40,9 @@ To run the code on few events:
     cmsRun weakBosonsAnalyzer_cfg.py
 
 By defaults, this runs on one file containing 21000 CMS event passing the double muon trigger. You can change that by editing the configuration file, weakBosonsAnalyzer_cfg.py to either point to another file or to run on a subset of events.
+When this is done, you can close the CMS shell.
 
-When this is done, you can run Jupyter to look at the result using the ROOT package. In a new browser:
+We will now run Jupyter to look at the result using the ROOT package. In a new terminal (black icon at the bottom of the screen):
 
     cd LPHYS2131/analysis
     jupyter-lab Visualization.ipynb
@@ -56,7 +57,7 @@ In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- a
 
 ## Running MadGraph
 
-Start MadGraph in a new terminal:
+Start MadGraph in a new CMS Shell:
 
     cd CMSSW_7_1_1/src/
     cmsenv
@@ -128,5 +129,6 @@ Finally, we will produce a ntuple similar to the one we have for data, using the
     root [1] .L CreateTreeFromDelphes.C++
     root [2] CreateTreeFromDelphes("ppChargedCurrents.root","delpheAnalysisW.root")
     root [3] CreateTreeFromDelphes("ppNeutralCurrents.root","delpheAnalysisZ.root")
+    root [4] .q
 
 You can look at the resulting files... how does it compare to what we have for data?
