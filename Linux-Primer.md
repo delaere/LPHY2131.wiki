@@ -1,7 +1,5 @@
-The virtual machine that we run for this lab runs Scientific Linux 5.
-More specifically, it runs a slim version of it. The file distributed by CERN does not exceed 15MB. It is build on a network drive and will need the network at all time.
-
-Interested in going further with linux? Give it a try with one recent distribution (Fedora, Ubuntu, Mint, or other). Keep in mind that slc5 is more than 5 years old!
+The machine that we run for this lab (either the lab PCs or the virtual machine) runs a modern version of Linux.
+Interested in going further with linux? Give it a try with one recent distribution (Fedora, Ubuntu, Mint, or other).
 
 Linux is not much different from any operating system, but we will use a lot the console to navigate through the directories and issue commands. We then run in what is called a shell.
 
@@ -34,3 +32,7 @@ All the three can be launched directly from the terminal or from the "start menu
 # About the copy/paste
 
 If there is one thing easy in Linux, this is the copy paste. Just forget about ctrl-c/ctrl-v, that's not needed anymore. To copy, just highlight the text. It is "in the mouse". To paste, click on the central button (on the wheel).
+
+# More ...
+
+You will find much more on the web, for example at https://lifehacker.com/a-command-line-primer-for-beginners-5633909
