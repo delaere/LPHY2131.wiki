@@ -14,9 +14,11 @@ In this lab, we will inspect AOD files with the event display tool of CMS, then 
 
 ## Event visualization
 
-In a fresh CMS Shell (icon on the desktop), run the following commands. Make here a choice between electrons (first file) and muons (second file).
+In a fresh terminal, run the following commands. Make here a choice between electrons (first file) and muons (second file).
 
+    cms-shell
     cd CMSSW_5_3_32/src/
+    . /cvmfs/cms.cern.ch/cmsset_default.sh
     cmsenv
     cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011A/DoubleElectron/AOD/12Oct2013-v1/20000/0014CE62-9C3E-E311-8FCC-00261894389F.root
     cmsShow root://eospublic.cern.ch//eos/opendata/cms/Run2011A/DoubleMu/AOD/12Oct2013-v1/20000/045CCED6-033F-E311-9E93-003048678F74.root
