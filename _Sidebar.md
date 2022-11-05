@@ -2,11 +2,11 @@
 
 ---
 
-[[Lab 1|Day-1---Understanding-the-data-and-simulation-workflows]]
+[[Lab 1 - Data & Simulation |Day-1---Understanding-the-data-and-simulation-workflows]]
 
-[[Lab 2|Day-2---Measuring-the-Z-boson-and-determining-the-luminosity]]
+[[Lab 2 - The Z boson |Day-2---Measuring-the-Z-boson-and-determining-the-luminosity]]
 
-[[Lab 3|Day-3---Measuring-the-W-boson-and-determining-its-cross-section]]
+[[Lab 3 - The W boson |Day-3---Measuring-the-W-boson-and-determining-its-cross-section]]
 
 ---
 
