@@ -6,9 +6,9 @@ In Fireworks, the best option is to go to `File > Export Images of all views`.
 To get the best result on a printed document, you can switch to a white background in `Edit > Change Background Color`.
 We recommend to save pictures in a new folder on the desktop.
 
-## ROOT
+## Jupyter
 
-In root, you can open the File menu for a canvas, and select "save as...". For office documents, png is a good compromise, but you can also save in ps, pdf, etc. Note that you must explicitly write the file extension when choosing a file name.
+In Jupyter, just shift-right-click on the picture and select "save as".
 
 ## Delphes event display
 
