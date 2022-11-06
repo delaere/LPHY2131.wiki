@@ -38,7 +38,7 @@ Even with a good selection, there may be remaining background events. To estimat
 - the invariant mass Z events, either from the MadGraph Monte Carlo distribution or from an analytical form
 - an ad hoc background distribution
 
-This will gives us an estimate of the purity, and depending on the fit a mesure of the Z boson mass and width.
+This will give us an estimate of the purity, and depending on the fit a mesure of the Z boson mass and width.
 
 The fit is easily done with MINUIT. The `Zlineshape.ipynb` notebook will guide you in the fitting procedure.
 Things that should be adapted in the script are: the input files, the binning, the cuts, and the analytical form of the background contribution.
@@ -58,11 +58,13 @@ For this, we have of course to assume that the efficiency in data and simulation
 Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011) represents 2.676/fb.
 <img src=https://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
 
-# Study of the Z lineshape
+## Study of the Z lineshape
 
-From a fit of the Z mass distribution (use the `Zlineshape.ipynb` notebook), determine the Z boson mass and its width. Does it match your expectations?
+One of the fit that you can perform relies on an analytical description of the Z mass peak. A proper function will allow you to determine the Z boson mass and its width. Does it match your expectations?
 
-# Other studies
+Does the result depend on the fit function? How would you take that into account when giving the uncertainty?
+
+## Other studies
 
 1. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
 2. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
