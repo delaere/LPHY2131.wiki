@@ -64,7 +64,7 @@ One of the fit that you can perform relies on an analytical description of the Z
 
 Does the result depend on the fit function? How would you take that into account when giving the uncertainty?
 
-## Other studies
+# Other studies
 
 1. Look at events with one jet. What is the angle between the lepton pair and the jet? How does the Pt of the jet and the Pt of the lepton pair compare. Is that expected? What is the origin of that jet?
 2. Look at the jet multiplicity. Does the MC reproduce the data? What if you generate events at NLO? Try to fit with a power law or an exponential. Why does it work?
