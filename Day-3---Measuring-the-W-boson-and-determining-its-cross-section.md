@@ -11,14 +11,13 @@ Half of the class will work with electrons, the other half with muons. We will t
 
 We have to set up the jupyter environment.
 
+    conda activate cms-analysis
     cd LPHYS2131/analysis
     jupyter-lab
 
 # Selection of the W events
 
 We have ntuples for data and Monte Carlo events (W+ and W- events produced with MadGraph). We will use a full-simulation sample from CMS instead of the Delphes sample from day 1 to make sure that the efficiency is under control. We can then compare with the Delphes sample. Using these files, one can determine the selection criteria needed to get a pure sample, keeping the efficiency high.
-
-Open the `labo3/Wyield.ipynb` notebook.
 
 While we were looking at the invariant mass for the Z, this is not possible here, as the neutrino escapes undetected. Still, by momentum conservation we can estimate the transverse component of its momentum. Using the lepton 4-vector and the missing transverse momentum, one defines the transverse mass. This variable will be used here.
 
@@ -27,7 +26,7 @@ We will therefore measure the background shape in a control region (to be define
 
 We are looking for W bosons decaying into either one electron or one muon, plus one neutrino. How would you select such events based on the content on the ntuples produced on day1?
 
-A natural selection will consist in asking one lepton and some missing transverse momentum. A cut on the isolation and on the Pt of the lepton might again be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively. Would you suggest additional cuts? What are the expected specificity of the kinematic of a W event? 
+A natural selection will consist in asking one lepton and some missing transverse momentum. A cut on the isolation and on the Pt of the lepton might again be a good idea. Where should we cut? You can make up your mind by comparing data to Monte Carlo, interactively in `Labo3/visualization.ipynb`. Would you suggest additional cuts? What are the expected specificity of the kinematic of a W event? 
 
 # Choice of the control region where to measure the background
 
@@ -43,7 +42,7 @@ Given all of the above, how would you define the control region?
 
 # Determination of the cross-section
 
-The Jupyter notebook will guide you through the fit of the signal and background contributions.
+The `labo3/Wyield.ipynb` Jupyter notebook will guide you through the fit of the signal and background contributions.
 Things that should be adapted in the script are:
 * the binning (min/max/number of bins)
 * the cuts for the signal and control regions (that you just decided)
