@@ -32,17 +32,18 @@ Would you suggest additional cuts? What about jets and missing transverse moment
 
 When preparing the cuts, keep in mind that the Monte Carlo simulation is imperfect. Don't blindly cut on quantities there without making sure that this makes also sense on data.
 
-# Determination of the purity
+# Fit of the data
 
-Even with a good selection, there may be remaining background events. To estimate this, we will do a fit of the data with two templates:
-- invariant mass distribution of Z events from MadGraph
-- invariant mass distribution for the background, with an ad hoc analytical distribution.
-This will gives us an estimate of the purity.
+Even with a good selection, there may be remaining background events. To estimate this, we will do a fit of the data with two contributions:
+- the invariant mass Z events, either from the MadGraph Monte Carlo distribution or from an analytical form
+- an ad hoc background distribution
 
-The fit is easily done with MINUIT. The `Zyield.ipynb` notebook will guide you in the fitting procedure.
+This will gives us an estimate of the purity, and depending on the fit a mesure of the Z boson mass and width.
+
+The fit is easily done with MINUIT. The `Zlineshape.ipynb` notebook will guide you in the fitting procedure.
 Things that should be adapted in the script are: the input files, the binning, the cuts, and the analytical form of the background contribution.
 
-# Determination of the luminosity
+## Determination of the luminosity
 
 Knowing the number of selected events, the purity, the Z cross-section (from MadGraph) and the selection efficiency, it is easy to get the luminosity:
 
@@ -52,7 +53,7 @@ For this, we have of course to assume that the efficiency in data and simulation
 * if you use the sample produced on day 1, the cross-section is given by MadGraph and can be found in the MadGraph folder where you produced the MC sample: [file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html](file:///home/cms-opendata/MG5_aMC_v2_4_3/ppNeutralCurrents/crossx.html). Remember that we produced 10000 events.
 * in case you use the official CMS sample, you must know that it has a cross-section of 2475pb, and contains originally 40'000'000 events.
 * the efficiency is given by the number of MC events passing your cuts divided by the number of generated events.
-* N_data, Purity, and N_Z (the product of the two) are given by the`Zyield.ipynb` script.
+* N_data, Purity, and N_Z (the product of the two) are given by the Jupyter notebook. There are different ways to determine these numbers, and the precision will depend on your selection.
 
 Good to know: we run on a subset of the 2011 data. The total luminosity recorded in 2011 was 5.55/fb, but the sample available for this lab (2011A, corresponding to data up to 21/08/2011) represents 2.676/fb.
 <img src=https://cms-service-lumi.web.cern.ch/cms-service-lumi/publicplots/int_lumi_per_day_cumulative_pp_2011.png width=600 />
