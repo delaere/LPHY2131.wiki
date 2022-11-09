@@ -102,8 +102,8 @@ Then, we quit:
 
 Finally, we will unzip the results:
 
-    gunzip ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep.gz
-    gunzip ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep.gz
+    gunzip ppChargedCurrents/Events/run_01/tag_1_pythia8_events.hepmc.gz
+    gunzip ppNeutralCurrents/Events/run_01/tag_1_pythia8_events.hepmc.gz
 
 ## Running Delphes
 
@@ -111,8 +111,8 @@ You just generated MC events, with sets of particles as they would emerge from t
 
     cd ../Delphes-3.3.2
     cp ~/LPHYS2131/analysis/delphes_card_CMS_mod.tcl cards/
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_4_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hep
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_4_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hep
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_4_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hepmc
+    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_4_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hepmc
 
 ## Visualizing the events
 
