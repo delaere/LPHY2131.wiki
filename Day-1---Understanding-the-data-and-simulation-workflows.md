@@ -109,10 +109,10 @@ Finally, we will unzip the results:
 
 You just generated MC events, with sets of particles as they would emerge from the collisions. The next step is to emulate the detector response. We use for that Delphes, a standalone public tool that emulates a simplified version of the CMS detector.
 
-    cd ../Delphes-3.3.2
+    cd ../Delphes-3.5.0
     cp ~/LPHYS2131/analysis/delphes_card_CMS_mod.tcl cards/
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_4_3/ppChargedCurrents/Events/run_01/tag_1_pythia_events.hepmc
-    ./DelphesSTDHEP cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_4_3/ppNeutralCurrents/Events/run_01/tag_1_pythia_events.hepmc
+    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_9_12/ppChargedCurrents/Events/run_01/tag_1_pythia8_events.hepmc
+    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_9_12/ppNeutralCurrents/Events/run_01/tag_1_pythia8_events.hepmc
 
 ## Visualizing the events
 
@@ -121,7 +121,7 @@ We can now look as the events as we did for data:
     root -l examples/EventDisplay.C'("cards/delphes_card_CMS.tcl","ppChargedCurrents.root")'
     root [0] .q
 
-What are the similarities and differences between the two types of events?
+What are the similarities and differences between these simulated events and the data events seen earlier?
 
 ## Processing the events to generate a ROOT ntuple
 
