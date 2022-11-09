@@ -1,5 +1,5 @@
-Template for the report [FR](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas.odt)
-[EN](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas_en.odt)
+Template for the report: [(Fr)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas.odt)
+[(En)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas_en.odt)
 
 ---
 
