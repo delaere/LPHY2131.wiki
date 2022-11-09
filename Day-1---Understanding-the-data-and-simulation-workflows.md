@@ -17,6 +17,9 @@ In this lab, we will inspect AOD files with the event display tool of CMS, then 
 In a fresh terminal, run the following commands. Make here a choice between electrons (first file) and muons (second file).
 
     cms-shell
+
+and in that shell:
+
     cd CMSSW_5_3_32/src/
     . /cvmfs/cms.cern.ch/cmsset_default.sh
     cmsenv
@@ -62,12 +65,8 @@ In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- a
 
 Start MadGraph in a new terminal:
 
-    cms-shell
-    cd CMSSW_7_1_1/src/
-    . /cvmfs/cms.cern.ch/cmsset_default.sh
-    cmsenv
-    cd ../..
-    cd MG5_aMC_v2_4_3/
+    conda activate cms-analysis
+    cd MG5_aMC_v2_9_12
     ./bin/mg5_aMC
 
 Generate Drell-Yann events:
