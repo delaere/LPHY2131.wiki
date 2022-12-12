@@ -136,3 +136,6 @@ Finally, we will produce a ntuple similar to the one we have for data, using the
     root [4] .q
 
 You can look at the resulting files... how does it compare to what we have for data?
+To achieve this, it suffices to point the Visualization.ipynb notebook that we used earlier to either delpheAnalysisW.root or delpheAnalysisZ.root. For example:
+
+    data_file = "/home/student/Delphes-3.5.0/delpheAnalysisZ.root"
