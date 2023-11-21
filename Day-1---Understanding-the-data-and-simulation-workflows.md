@@ -66,7 +66,7 @@ In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- a
 Start MadGraph in a new terminal:
 
     conda activate cms-analysis
-    cd MG5_aMC_v2_9_12
+    cd MG5_aMC_v2_9_17
     ./bin/mg5_aMC
 
 Generate Drell-Yann events:
@@ -111,8 +111,8 @@ You just generated MC events, with sets of particles as they would emerge from t
 
     cd ../Delphes-3.5.0
     cp ~/LPHYS2131/analysis/delphes_card_CMS_mod.tcl cards/
-    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_9_12/ppChargedCurrents/Events/run_01/tag_1_pythia8_events.hepmc
-    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_9_12/ppNeutralCurrents/Events/run_01/tag_1_pythia8_events.hepmc
+    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppChargedCurrents.root ../MG5_aMC_v2_9_17/ppChargedCurrents/Events/run_01/tag_1_pythia8_events.hepmc
+    ./DelphesHepMC2 cards/delphes_card_CMS_mod.tcl ppNeutralCurrents.root ../MG5_aMC_v2_9_17/ppNeutralCurrents/Events/run_01/tag_1_pythia8_events.hepmc
 
 ## Visualizing the events
 
