@@ -66,7 +66,7 @@ In this case, we will use MadGraph to simulate events of interest (pp->Z->l+l- a
 Start MadGraph in a new terminal:
 
     conda activate cms-analysis
-    cd MG5_aMC_v2_9_17
+    cd MG5_aMC_v2_9_21
     ./bin/mg5_aMC
 
 Generate Drell-Yann events:
