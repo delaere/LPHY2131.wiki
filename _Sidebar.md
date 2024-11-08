@@ -1,6 +1,6 @@
 Template for the report:  
-[(Fr)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas.odt)
-[(En)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas_en.odt)
+[(Fr)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas_fr_2024.odt)
+[(En)](https://github.com/delaere/LPHY2131/blob/master/documentation/Canevas_en_2024.odt)
 
 ---
 
