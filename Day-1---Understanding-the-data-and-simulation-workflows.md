@@ -97,6 +97,8 @@ Again, on the first prompt, enable "Pythia".
 
 _By default, and as just described, the simulation is performed at leading order (LO). To perform the simulation at next-to-leading order (NLO) it is enough to add "[QCD]" at the end of the process string. In that case, Pythia is not used, as the hadronization is performed internally by another method adapted to NLO._
 
+You can try to generate the process at NLO to see the diagrams produced by Madgraph in that case. We won't try to generate events since their use requires extra care (events are weighted) that complicates the analysis later on.
+
 Then, we quit:
 
     MG5_aMC>quit
